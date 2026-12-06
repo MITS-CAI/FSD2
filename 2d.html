@@ -1,0 +1,32 @@
+<!-- 2d. Design interactive UI elements using jQuery (sliders, modals, tabs) -->
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .tab-content { display: none; }
+    .active { display: block; }
+    #modal { display: none; border: 1px solid #000; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <!-- Tabs -->
+  <button class="tab-btn" data-target="#tab1">Tab 1</button>
+  <button class="tab-btn" data-target="#tab2">Tab 2</button>
+  <div id="tab1" class="tab-content active">Content 1</div>
+  <div id="tab2" class="tab-content">Content 2</div>
+
+  <!-- Modal -->
+  <br><button id="openModal">Open Modal</button>
+  <div id="modal">Hello Modal! <button id="closeModal">Close</button></div>
+
+  <script>
+    $(".tab-btn").click(function() {
+      $(".tab-content").removeClass("active");
+      $($(this).data("target")).addClass("active");
+    });
+    $("#openModal").click(() => $("#modal").fadeIn());
+    $("#closeModal").click(() => $("#modal").fadeOut());
+  </script>
+</body>
+</html>

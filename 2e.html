@@ -1,0 +1,19 @@
+<!-- 2e. Work with JSON data for dynamic rendering of content -->
+<!DOCTYPE html>
+<html>
+<body>
+  <ul id="userList"></ul>
+
+  <script>
+    const jsonData = '[{"name":"Alice","role":"Admin"},{"name":"Bob","role":"User"}]';
+    const users = JSON.parse(jsonData);
+
+    const list = document.getElementById("userList");
+    users.forEach(u => {
+      const li = document.createElement("li");
+      li.textContent = `${u.name} - ${u.role}`;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

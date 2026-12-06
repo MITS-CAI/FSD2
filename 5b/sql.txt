@@ -1,0 +1,5 @@
+INSERT INTO department (department_name, department_head) VALUES ('CSE', 'Dr. subbu');
+INSERT INTO student (name, dob, department_id, email) VALUES ('ravi', '1982-01-14', 1, 'sam@example.com');
+SELECT * FROM student;
+UPDATE student SET email='updated@example.com' WHERE student_id=1;
+DELETE FROM student WHERE student_id=1;

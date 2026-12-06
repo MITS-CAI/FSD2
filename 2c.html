@@ -1,0 +1,26 @@
+<!-- 2c. Build a dynamic form with client-side validation using jQuery -->
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <form id="regForm">
+    <input type="text" id="email" placeholder="Email">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="msg"></p>
+
+  <script>
+    $("#regForm").submit(function(e) {
+      e.preventDefault();
+      const email = $("#email").val().trim();
+      if (!email.includes("@")) {
+        $("#msg").text("Invalid email!").css("color", "red");
+      } else {
+        $("#msg").text("Valid!").css("color", "green");
+      }
+    });
+  </script>
+</body>
+</html>
