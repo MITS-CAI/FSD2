@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive UI</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <h2>Interactive UI</h2>
+
+  <h3>Slider</h3>
+  <input type="range" min="0" max="100">
+
+  <h3>Tabs</h3>
+  <button class="tab" data-id="Home">Home</button>
+  <button class="tab" data-id="About">About</button>
+  <p id="content">Home Content</p>
+
+  <h3>Modal</h3>
+  <button id="open">Open Modal</button>
+  <div id="modal" style="display:none;">
+    <p>This is a modal window</p>
+    <button id="close">Close</button>
+  </div>
+
+  <script>
+    $(".tab").click(function() {
+      $("#content").text($(this).data("id") + " Content");
+    });
+
+    $("#open").click(function() {
+      $("#modal").show();
+    });
+
+    $("#close").click(function() {
+      $("#modal").hide();
+    });
+  </script>
+</body>
+</html>

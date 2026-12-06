@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Form Validation</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+
+  <form id="studentForm">
+    Name:
+    <input type="text" id="name">
+    <span id="nameError" style="color:red;"></span>
+    <br><br>
+
+    Email:
+    <input type="text" id="email">
+    <span id="emailError" style="color:red;"></span>
+    <br><br>
+
+    Password:
+    <input type="password" id="password">
+    <span id="passwordError" style="color:red;"></span>
+    <br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="success" style="color:green;"></p>
+
+  <script>
+    $("#studentForm").submit(function(event) {
+      event.preventDefault();
+
+      $("#nameError").text("");
+      $("#emailError").text("");
+      $("#passwordError").text("");
+      $("#success").text("");
+
+      let name = $("#name").val();
+      let email = $("#email").val();
+      let password = $("#password").val();
+      let valid = true;
+
+      if (name === "") {
+        $("#nameError").text("Name is required");
+        valid = false;
+      }
+
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        $("#emailError").text("Enter a valid email");
+        valid = false;
+      }
+
+      if (password.length < 6) {
+        $("#passwordError").text("Password must be at least 6 characters");
+        valid = false;
+      }
+
+      if (valid) {
+        $("#success").text("Registration Successful!");
+      }
+    });
+  </script>
+</body>
+</html>
