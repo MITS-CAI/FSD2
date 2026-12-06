@@ -1,0 +1,29 @@
+/* 1a & 1d: Basic CSS for multi-page personal portfolio */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  background-color: #f0f7ff;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+header, footer {
+  background: #1e3a8a;
+  color: #ffffff;
+  padding: 12px;
+  text-align: center;
+}
+nav a {
+  color: #bae6fd;
+  margin: 0 8px;
+  text-decoration: none;
+}
